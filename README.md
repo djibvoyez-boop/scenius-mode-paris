@@ -1,0 +1,27 @@
+# Le scenius mode de Paris
+
+Carte interactive des lieux qui rendent une pratique de mode possible à Paris : tissus et merceries, fablabs et ateliers, écoles, bibliothèques et musées, scènes et tiers-lieux, incubateurs, salons et concept stores.
+
+**Voir la carte :** https://djibvoyez-boop.github.io/scenius-mode-paris/
+
+- 63 lieux, avec pour chacun ce qu'il apporte, ses domaines et sa distance à l'Atelier Chardon Savard
+- deux lectures : par catégorie ou par domaine (personnel, pédagogique, physique, institutionnel)
+- cinq dérives à pied, un calendrier, une liste des ressources hors carte
+- un bouton « Ajouter un lieu » pour compléter la carte en séance (les ajouts restent dans le navigateur)
+
+Relevé de décembre 2026. Les positions sont indicatives : l'adresse fait foi. Les lieux marqués « à vérifier » n'ont pas pu être confirmés.
+
+## Mettre à jour
+
+Les données sont dans `src/places.json`. Après modification :
+
+```
+cd src
+python3 build.py
+```
+
+Le script régénère `index.html` à la racine.
+
+## Fond de plan
+
+Contours des arrondissements : Code for America, [click_that_hood](https://github.com/codeforamerica/click_that_hood). Contour de Paris : [france-geojson](https://github.com/gregoiredavid/france-geojson). Seine et canal tracés à la main.

@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scenius mode · Paris</title>
+<meta name="claude:search" content="Carte interactive des lieux qui composent l'écosystème de la mode et de la création à Paris : fournisseurs de tissus et merceries, fablabs, ateliers, écoles, musées, incubateurs, salons et concept stores. On filtre par catégorie ou par domaine, on cherche, on suit des dérives à pied et on ajoute ses propres lieux. Plan au trait sur fond quadrillé, comme un papier à patron, avec une liste et des fiches.">
+<meta name="description" content="Carte interactive des lieux qui font le scenius mode de Paris : tissus et merceries, fablabs, ateliers, écoles, musées, incubateurs, salons et concept stores.">
+<meta property="og:title" content="Le scenius mode de Paris">
+<meta property="og:description" content="Carte interactive des lieux qui font le scenius mode de Paris : matière, fabrication, savoir, scènes, accompagnement, vente.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: carnet d'atelier : précis, calme, professionnel
+   IDEA: un plan de patronage : la ville tracée sur papier quadrillé, les lieux comme repères de montage
+   PICTURE: la carte elle-même, grande, au trait fin, avec ses six encres
+   COLOUR/TYPE: blanc papier, encre noire, six encres de catégorie ; Bodoni Moda pour les titres, Instrument Sans pour le texte
+   LAYOUT: titre modeste ; carte et panneau côte à côte ; puis dérives, calendrier, hors carte, mode d'emploi */
+:root{color-scheme:light dark;
+--paper:light-dark(#ffffff,#111316);--ink:light-dark(#16181b,#ecebe7);--mute:light-dark(#5b6068,#a3a8af);
+--line:light-dark(#dfe2e6,#2a2f36);--land:light-dark(#fbfbfb,#161a1e);--arr:light-dark(#bfc5cd,#3d444e);
+--grid:light-dark(#eef1f4,#191d22);--grid2:light-dark(#e1e6eb,#21262d);--water:light-dark(#c8dcec,#24425d);
+--soft:light-dark(#f3f4f6,#1b1f24);
+--c-mat:light-dark(#b9472a,#ee8160);--c-fab:light-dark(#946505,#e2b04a);--c-app:light-dark(#2a62a8,#79aced);
+--c-sce:light-dark(#7a46b6,#b693e8);--c-acc:light-dark(#0f7a68,#4cc2a8);--c-ven:light-dark(#bb2f6b,#ef7aaa);
+--d-per:var(--c-sce);--d-ped:var(--c-app);--d-phy:var(--c-fab);--d-ins:var(--c-acc)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bodoni Moda",Didot,"Bodoni 72",Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+a{color:inherit;text-underline-offset:3px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding-bottom:20px;display:grid;gap:10px;max-width:1240px}
+.top h1{font-size:clamp(32px,5vw,50px)}
+.lede{margin:0;font-size:17px;max-width:62ch}
+.meta{margin:0;color:var(--mute);font-size:14px;max-width:80ch}
+</style>
+<header class="band top">
+  <h1>Le scenius mode de Paris</h1>
+  <p class="lede">__N__ lieux où trouver de la matière, des mains, du savoir, des pairs et des portes. Un environnement n'est pas une clientèle&nbsp;: c'est tout ce qui rend une pratique possible.</p>
+  <p class="meta">Relevé de décembre 2026. Positions indicatives&nbsp;: l'adresse fait foi. Les lieux marqués «&nbsp;à vérifier&nbsp;» n'ont pas pu être confirmés.</p>
+</header>
+
+<style>
+.app{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);grid-template-rows:minmax(0,1fr);border-block:1px solid var(--line);height:clamp(560px,92vh,940px)}
+.mapwrap{position:relative;overflow:hidden;background:var(--paper)}
+#map{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#map.adding{cursor:crosshair}
+#map .arr path,#map .outl{vector-effect:non-scaling-stroke}
+#map .al{fill:var(--mute);font-family:"Instrument Sans",sans-serif;font-weight:500;pointer-events:none}
+#map .bl{fill:var(--mute);font-style:italic;font-family:"Instrument Sans",sans-serif;pointer-events:none;opacity:.8}
+#map .pt{cursor:pointer}
+#map .lab{font-family:"Instrument Sans",sans-serif;font-weight:500;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-linejoin:round;pointer-events:none}
+.tools{position:absolute;top:12px;left:12px;display:grid;gap:6px}
+.tools button,.addbtn,.seg button{min-height:44px;min-width:44px;border:1px solid var(--line);background:var(--paper);border-radius:10px;cursor:pointer;font-weight:500}
+.tools button{font-size:20px;line-height:1;display:grid;place-items:center}
+.addbtn{position:absolute;top:12px;right:12px;padding:0 16px}
+.addbtn[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.seg{position:absolute;left:12px;bottom:12px;display:flex;border:1px solid var(--line);border-radius:10px;background:var(--paper);overflow:hidden}
+.seg span{align-self:center;padding:0 10px;font-size:13px;color:var(--mute)}
+.seg button{border:0;border-left:1px solid var(--line);border-radius:0;padding:0 12px;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--paper);font-size:13px;padding:4px 8px;border-radius:6px;white-space:nowrap;transform:translate(-50%,calc(-100% - 12px));display:none;z-index:3}
+.banner{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 14px;border-radius:10px;font-size:14px;display:none;max-width:calc(100% - 220px);text-align:center}
+.mapwrap.adding .banner{display:block}
+#addf{position:absolute;left:12px;right:12px;bottom:12px;max-width:440px;margin-inline:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:10px;box-shadow:0 12px 40px rgba(0,0,0,.18);z-index:4}
+#addf[hidden]{display:none}
+#addf label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+#addf input,#addf select,#addf textarea{font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px}
+#addf textarea{min-height:64px;resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.small{font-size:13px;color:var(--mute);margin:0}
+@media (max-width:860px){.app{grid-template-columns:1fr;grid-template-rows:auto;height:auto}.mapwrap{height:clamp(380px,100vw,64vh)}.banner{max-width:calc(100% - 24px);top:auto;bottom:70px}}
+</style>
+<main class="app" id="app">
+  <div class="mapwrap" id="wrap">
+    <svg id="map" viewBox="__VB__" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Plan de Paris avec les lieux du scenius mode">
+      <defs>
+        <pattern id="g1" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="var(--grid)" stroke-width=".6"/></pattern>
+        <pattern id="g5" width="50" height="50" patternUnits="userSpaceOnUse"><rect width="50" height="50" fill="url(#g1)"/><path d="M50 0H0V50" fill="none" stroke="var(--grid2)" stroke-width=".9"/></pattern>
+      </defs>
+      <rect x="-2000" y="-2000" width="6000" height="5000" fill="url(#g5)"/>
+      __BASE__
+      <g id="route"></g><g id="pts"></g><g id="selring"></g><g id="labs"></g>
+    </svg>
+    <div class="tools">
+      <button type="button" id="zin" aria-label="Zoomer">+</button>
+      <button type="button" id="zout" aria-label="Dézoomer">&minus;</button>
+      <button type="button" id="zfit" aria-label="Recentrer la carte"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.5v4M10 14.5v4M1.5 10h4M14.5 10h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    </div>
+    <button type="button" class="addbtn" id="addbtn" aria-pressed="false">Ajouter un lieu</button>
+    <div class="banner" id="banner">Touchez la carte à l'emplacement du lieu</div>
+    <div class="seg" role="group" aria-label="Couleur des points"><span>Couleur</span><button type="button" data-lens="cat" aria-pressed="true">Catégories</button><button type="button" data-lens="dom" aria-pressed="false">Domaines</button></div>
+    <div class="tip" id="tip"></div>
+    <form id="addf" hidden>
+      <strong>Nouveau lieu</strong>
+      <label>Nom<input id="fn" required autocomplete="off"></label>
+      <label>Catégorie<select id="fc"></select></label>
+      <label>Adresse (facultatif)<input id="fa" autocomplete="off"></label>
+      <label>Ce qu'il apporte (facultatif)<textarea id="fw"></textarea></label>
+      <div class="row"><button class="btn" type="submit">Enregistrer</button><button class="btn ghost" type="button" id="fcancel">Annuler</button></div>
+      <p class="small">Les lieux ajoutés restent dans ce navigateur. Copiez la liste pour les garder ailleurs.</p>
+    </form>
+  </div>
+
+<style>
+.panel{display:flex;flex-direction:column;border-left:1px solid var(--line);background:var(--paper);min-height:0;overflow:hidden}
+.ctrls{padding:12px 16px 8px;display:grid;gap:8px;border-bottom:1px solid var(--line)}
+.search{width:100%;font-size:16px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--paper)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 9px;border:1px solid var(--line);border-radius:999px;background:var(--paper);cursor:pointer;font-size:14px}
+.chip b{font-weight:500;color:var(--mute);font-size:12px}
+.chip[aria-pressed=false]{opacity:.45}
+.chip.dc[aria-pressed=true]{border-color:var(--ink)}
+.chip.dc[aria-pressed=false]{opacity:1}
+.sw{width:11px;height:11px;border-radius:50%;flex:none;display:inline-grid;place-items:center;font-size:10px;font-weight:600;color:var(--paper)}
+.lbl{font-size:12px;color:var(--mute);margin:0}
+.par{display:flex;gap:8px;align-items:center}
+.par select{flex:1;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:0 10px;font-size:15px}
+.cnt{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
+.lnk{background:none;border:0;padding:6px 0;min-height:36px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;color:var(--ink);font-size:14px}
+.scrollarea{flex:1;overflow:auto;overscroll-behavior:contain}
+#detail{padding:16px;border-bottom:1px solid var(--line);background:var(--soft)}
+@media (min-width:861px){#detail{position:sticky;top:0;z-index:1;max-height:56%;overflow:auto}}
+#detail h3{font-size:24px;margin:2px 0 6px}
+#detail p{margin:0 0 8px}
+.kick{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.adr{font-size:14px;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.tag{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 8px;background:var(--paper)}
+.tag.d{border-color:currentColor}
+.warn{font-size:13px;border-left:3px solid var(--c-fab);padding:4px 10px;background:var(--paper)}
+.links{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}
+.links a{display:inline-flex;align-items:center;min-height:36px}
+.hint{color:var(--mute);font-size:14px;margin:0}
+#list{padding:6px 8px 24px}
+#list h4{font-size:12px;font-weight:600;color:var(--mute);margin:14px 8px 4px;display:flex;justify-content:space-between}
+#list ul,#list ol{list-style:none;margin:0;padding:0}
+.it{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;text-align:left;background:none;border:0;border-radius:8px;padding:9px 8px;min-height:44px;cursor:pointer}
+.it:hover{background:var(--soft)}
+.it.on{background:var(--soft);box-shadow:inset 3px 0 0 var(--ink)}
+.it .sw{width:12px;height:12px}
+.it.n .sw{width:22px;height:22px}
+.nm{font-size:15px;line-height:1.3}
+.nm em{font-style:normal;font-size:11px;color:var(--c-fab);margin-left:4px;white-space:nowrap}
+.mt{font-size:12px;color:var(--mute);white-space:nowrap}
+@media (max-width:860px){.panel{border-left:0;overflow:visible}.scrollarea{overflow:visible}}
+</style>
+  <aside class="panel" aria-label="Filtres et liste des lieux">
+    <div class="ctrls">
+      <input class="search" id="q" type="search" placeholder="Chercher : cuir, fablab, gratuit, 11e…" aria-label="Chercher un lieu">
+      <div class="chips" id="cchips" role="group" aria-label="Catégories"></div>
+      <p class="lbl">Domaines (filtrer)</p>
+      <div class="chips" id="dchips" role="group" aria-label="Domaines"></div>
+      <div class="par"><select id="psel" aria-label="Suivre une dérive"><option value="">Suivre une dérive…</option></select></div>
+      <div class="cnt"><span id="count"></span><span class="row"><button class="lnk" type="button" id="reset">Tout réafficher</button><button class="lnk" type="button" id="copy">Copier la liste</button></span></div>
+    </div>
+    <div class="scrollarea" id="sa">
+      <div id="detail"></div>
+      <div id="list"></div>
+    </div>
+  </aside>
+</main>
+
+<style>
+.sec{max-width:1240px}
+.sec h2{font-size:clamp(26px,3.2vw,36px);margin-bottom:6px}
+.sec>p{margin:0 0 18px;max-width:66ch;color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px;background:var(--paper)}
+.card h3{font-size:20px}
+.card p{margin:0;font-size:15px}
+.card ol{margin:0;padding-left:20px;font-size:14px;color:var(--mute)}
+.card .btn{align-self:flex-start;margin-top:auto}
+.cal{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.cal li{display:grid;grid-template-columns:minmax(120px,190px) 1fr auto;gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.cal .q{font-family:"Bodoni Moda",Georgia,serif;font-size:19px;white-space:nowrap}
+.cal .p{display:block;color:var(--mute);font-size:14px}
+.hors{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 28px;margin:0;padding:0;list-style:none}
+.hors li{padding:12px 0;border-bottom:1px solid var(--line)}
+.hors b{display:block}
+.hors span{display:block;font-size:13px;color:var(--mute)}
+.hors p{margin:4px 0 0;font-size:15px}
+.doms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.dom{border-top:3px solid;padding-top:10px}
+.dom h3{font-size:21px}
+.dom q{display:block;font-style:italic;margin:4px 0;color:var(--mute)}
+.dom p{margin:0;font-size:15px}
+.use{margin-top:24px;padding:18px;border-radius:14px;background:var(--soft);max-width:780px}
+.use h3{font-size:21px;margin-bottom:8px}
+.use ol{margin:0;padding-left:20px}
+.use li{margin:4px 0}
+footer{color:var(--mute);font-size:13px}
+footer p{margin:0 0 6px;max-width:90ch}
+@media (max-width:600px){.cal li{grid-template-columns:1fr auto;gap:2px 12px}.cal .q{grid-column:1/-1}}
+</style>
+<section class="band sec" id="derives">
+  <h2>Cinq dérives</h2>
+  <p>Des parcours à pied pour lire un quartier comme un milieu. Chaque dérive s'affiche sur la carte, étapes numérotées.</p>
+  <div class="cards">__PARCOURS__</div>
+</section>
+
+<section class="band sec" id="calendrier">
+  <h2>Calendrier</h2>
+  <p>Les rendez-vous qui rassemblent la scène : salons, semaines, expositions. Dates confirmées en décembre 2026, mois indicatifs pour la suite.</p>
+  <ul class="cal">__CAL__</ul>
+</section>
+
+<section class="band sec" id="hors">
+  <h2>Hors carte et en ligne</h2>
+  <p>Ce qui compte dans le milieu sans tenir dans un point de Paris : salons en périphérie, prix, fédérations, labels.</p>
+  <ul class="hors">__HORS__</ul>
+</section>
+
+<section class="band sec" id="lire">
+  <h2>Lire la carte par domaines</h2>
+  <p>Le bouton «&nbsp;Domaines&nbsp;» recolore chaque lieu selon la question qu'il aide à résoudre en premier.</p>
+  <div class="doms">
+    <div class="dom" style="border-color:var(--d-per)"><h3>Personnel</h3><q>Qu'est-ce que cela produit en moi&nbsp;?</q><p>Expositions, scènes, lieux où l'on croise des pairs : ce qui nourrit un regard.</p></div>
+    <div class="dom" style="border-color:var(--d-ped)"><h3>Pédagogique</h3><q>Qu'est-ce que je sais, que dois-je apprendre&nbsp;?</q><p>Écoles, bibliothèques, musées, fablabs avec initiation.</p></div>
+    <div class="dom" style="border-color:var(--d-phy)"><h3>Physique</h3><q>Quelles sont mes conditions concrètes&nbsp;?</q><p>Matière, machines, ateliers, façonniers, lieux de travail.</p></div>
+    <div class="dom" style="border-color:var(--d-ins)"><h3>Institutionnel</h3><q>Dans quel système dois-je agir&nbsp;?</q><p>Incubateurs, salons, concept stores, fédérations, prix.</p></div>
+  </div>
+  <div class="use">
+    <h3>En séance, à voix haute</h3>
+    <ol>
+      <li>Projeter la carte. Chacun nomme un lieu qu'il fréquente déjà ; on l'ajoute en direct avec «&nbsp;Ajouter un lieu&nbsp;».</li>
+      <li>Passer en couleur «&nbsp;Domaines&nbsp;» : quel domaine manque dans la carte de la classe&nbsp;?</li>
+      <li>Ouvrir une dérive et demander, étape par étape : qui connaît, qui y est allé, qu'est-ce qu'on y trouve&nbsp;?</li>
+    </ol>
+  </div>
+</section>
+
+<footer class="band">
+  <p>Sources : vérifications en ligne de décembre 2026 (paris.fr, sites des lieux et des salons, presse mode). Une carte n'est jamais complète : les ajouts des étudiants font partie de l'exercice.</p>
+  <p>Fond de plan : contours des arrondissements (Code for America, click_that_hood) et de Paris (france-geojson) ; Seine et canal tracés à la main.</p>
+</footer>
+
+<div class="tip" id="toast" role="status" aria-live="polite" style="position:fixed;left:50%;bottom:24px;top:auto;transform:translateX(-50%)"></div>
+<div id="copybox" hidden style="position:fixed;inset:0;background:rgba(0,0,0,.4);display:grid;place-items:center;z-index:9;padding:16px">
+  <div style="background:var(--paper);border-radius:14px;padding:16px;width:min(560px,100%);display:grid;gap:10px">
+    <strong>Copier la liste</strong>
+    <textarea id="copyta" readonly style="min-height:240px;font-size:14px;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--paper)"></textarea>
+    <div class="row"><button class="btn" type="button" id="copyclose">Fermer</button><span class="small">Sélectionnez le texte puis copiez-le.</span></div>
+  </div>
+</div>
+
+<script>
+{
+const G = __GEO__;
+const D = __DATA__;
+const CATS = {mat:'Matières et mercerie',fab:'Fabriquer',app:'Apprendre et se documenter',sce:'Scènes et lieux de rencontre',acc:'Être accompagné',ven:'Vendre et être vu'};
+const DOMS = {per:'Personnel',ped:'Pédagogique',phy:'Physique',ins:'Institutionnel'};
+const CAT_DOM = {mat:'phy',fab:'phy',app:'ped',sce:'per',acc:'ins',ven:'ins'};
+const KEY = 'scenius-mode-paris:ajouts';
+let adds = [];
+try { const raw = JSON.parse(localStorage.getItem(KEY) || '[]'); if (Array.isArray(raw)) adds = raw.filter(p => p && p.id && typeof p.lat === 'number'); } catch (e) { adds = []; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(adds)); } catch (e) {} };
+
+const $ = s => document.querySelector(s);
+const svg = $('#map'), gPts = $('#pts'), gLab = $('#labs'), gRoute = $('#route'), gSel = $('#selring');
+const wrap = $('#wrap'), tip = $('#tip');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const proj = (lon, lat) => [(lon - G.lon0) * G.c * G.s, (G.lat0 - lat) * G.s];
+const unproj = (x, y) => [x / (G.c * G.s) + G.lon0, G.lat0 - y / G.s];
+const all = () => D.places.concat(adds);
+const byId = id => all().find(p => p.id === id);
+const school = D.places.find(p => p.id === 'acs');
+function km(a, b) { const r = Math.PI / 180, dLa = (b.lat - a.lat) * r, dLo = (b.lon - a.lon) * r; const h = Math.sin(dLa / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLo / 2) ** 2; return 12742 * Math.asin(Math.sqrt(h)); }
+const fmtKm = k => k < 1 ? (Math.round(k * 20) * 50) + ' m' : k.toFixed(1).replace('.', ',') + ' km';
+
+const PARMIN = 9;
+const st = {cats: new Set(Object.keys(CATS)), doms: new Set(), q: '', lens: 'cat', sel: null, par: null, adding: false, pending: null};
+const color = p => p.c === 'ecole' ? 'var(--ink)' : st.lens === 'cat' ? `var(--c-${p.c})` : `var(--d-${p.d[0]})`;
+
+function visible(p) {
+  if (st.par) return st.par.ids.includes(p.id);
+  if (p.c === 'ecole') return true;
+  if (!st.cats.has(p.c)) return false;
+  if (st.doms.size && !p.d.some(d => st.doms.has(d))) return false;
+  if (st.q) { const h = norm([p.n, p.a, p.z, p.w, (p.t || []).join(' '), CATS[p.c]].join(' ')); if (!st.q.split(/\s+/).every(w => h.includes(w))) return false; }
+  return true;
+}
+
+/* ---------- vue ---------- */
+let vb = {x: G.init[0], y: G.init[1], w: G.init[2], h: G.init[3]};
+let sized = false, raf = 0;
+const rect = () => svg.getBoundingClientRect();
+const unitFor = v => { const r = rect(); return r.width ? Math.max(v.w / r.width, v.h / r.height) : v.w / 800; };
+const unit = () => unitFor(vb);
+function setVB() { svg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`); if (!raf) raf = requestAnimationFrame(draw); }
+function fitBox(x0, y0, x1, y1, pad = 1.2, minW = G.W / 14) {
+  const r = rect(); const a = r.width ? r.height / r.width : 0.6;
+  let w = Math.max((x1 - x0), (y1 - y0) / a) * pad; w = Math.max(w, minW);
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2; vb = {x: cx - w / 2, y: cy - w * a / 2, w, h: w * a}; setVB();
+}
+const fitInit = () => fitBox(G.init[0], G.init[1], G.init[0] + G.init[2], G.init[1] + G.init[3], 1);
+function zoomAt(f, cx, cy) {
+  const nw = Math.min(Math.max(vb.w * f, G.W / 16), G.W * 1.15); const k = nw / vb.w;
+  vb = {x: cx - (cx - vb.x) * k, y: cy - (cy - vb.y) * k, w: nw, h: vb.h * k}; setVB();
+}
+function toSvg(cx, cy) { const m = svg.getScreenCTM(); if (!m) return [vb.x + vb.w / 2, vb.y + vb.h / 2]; const p = new DOMPoint(cx, cy).matrixTransform(m.inverse()); return [p.x, p.y]; }
+const ro = new ResizeObserver(() => { if (!sized) { sized = true; fitInit(); } else { const r = rect(); if (!r.width) return; const a = r.height / r.width, cy = vb.y + vb.h / 2; vb.h = vb.w * a; vb.y = cy - vb.h / 2; setVB(); } });
+ro.observe(svg);
+
+/* ---------- dessin ---------- */
+function draw() {
+  raf = 0;
+  const u = unit(), k = G.W / vb.w;
+  for (const t of svg.querySelectorAll('.al')) t.setAttribute('font-size', (11.5 * u).toFixed(2));
+  for (const t of svg.querySelectorAll('.bl')) t.setAttribute('font-size', (12 * u).toFixed(2));
+  const vis = all().filter(visible);
+  let route = '';
+  if (st.par) {
+    const pts = st.par.ids.map(byId).filter(Boolean).map(p => proj(p.lon, p.lat).map(v => v.toFixed(1)).join(','));
+    route = `<polyline points="${pts.join(' ')}" fill="none" stroke="var(--ink)" stroke-width="${1.6 * u}" stroke-dasharray="${6 * u} ${4 * u}" stroke-linejoin="round" stroke-linecap="round"/>`;
+  }
+  gRoute.innerHTML = route;
+  let h = '';
+  const order = vis.slice().sort((a, b) => (a.id === st.sel) - (b.id === st.sel));
+  for (const p of order) {
+    const [x, y] = proj(p.lon, p.lat), X = x.toFixed(1), Y = y.toFixed(1), col = color(p), id = esc(p.id);
+    const hit = `<circle class="hit" cx="${X}" cy="${Y}" r="${13 * u}" fill="transparent"/>`;
+    if (st.par) {
+      const n = st.par.ids.indexOf(p.id) + 1;
+      h += `<g class="pt" data-id="${id}">${hit}<circle cx="${X}" cy="${Y}" r="${9 * u}" fill="${col}" stroke="var(--paper)" stroke-width="${1.5 * u}"/><text x="${X}" y="${(y + 3.6 * u).toFixed(1)}" text-anchor="middle" font-size="${10.5 * u}" font-weight="600" fill="var(--paper)" style="pointer-events:none;font-family:'Instrument Sans',sans-serif">${n}</text></g>`;
+    } else if (p.c === 'ecole') {
+      h += `<g class="pt" data-id="${id}">${hit}<rect x="${x - 6.5 * u}" y="${y - 6.5 * u}" width="${13 * u}" height="${13 * u}" transform="rotate(45 ${X} ${Y})" fill="var(--ink)" stroke="var(--paper)" stroke-width="${1.5 * u}"/><circle cx="${X}" cy="${Y}" r="${2.4 * u}" fill="var(--paper)"/></g>`;
+    } else if (p.added) {
+      h += `<g class="pt" data-id="${id}">${hit}<circle cx="${X}" cy="${Y}" r="${5.8 * u}" fill="var(--paper)" stroke="${col}" stroke-width="${2.4 * u}" stroke-dasharray="${2.6 * u} ${1.8 * u}"/></g>`;
+    } else {
+      h += `<g class="pt" data-id="${id}">${hit}<circle cx="${X}" cy="${Y}" r="${5.6 * u}" fill="${col}" stroke="var(--paper)" stroke-width="${1.4 * u}"/></g>`;
+    }
+  }
+  gPts.innerHTML = h;
+  const sp = st.sel && byId(st.sel);
+  gSel.innerHTML = sp && visible(sp) ? (() => { const [x, y] = proj(sp.lon, sp.lat); return `<circle cx="${x}" cy="${y}" r="${(st.par ? 14 : 12) * u}" fill="none" stroke="var(--ink)" stroke-width="${1.8 * u}" pointer-events="none"/>`; })() : '';
+  // étiquettes : la sélection d'abord, puis les autres si la place le permet
+  let l = ''; const boxes = [];
+  const fs = 12 * u, showAll = k >= 2.4 || st.par;
+  const cand = vis.filter(p => showAll || p.id === st.sel || p.c === 'ecole').sort((a, b) => (b.id === st.sel) - (a.id === st.sel) || (b.c === 'ecole') - (a.c === 'ecole'));
+  for (const p of cand) {
+    const [x, y] = proj(p.lon, p.lat); const off = (st.par ? 12 : 9) * u;
+    const w = p.n.length * fs * 0.52, bx = {x0: x + off, y0: y - fs * 0.8, x1: x + off + w, y1: y + fs * 0.4};
+    if (p.id !== st.sel && boxes.some(b => !(bx.x1 < b.x0 || bx.x0 > b.x1 || bx.y1 < b.y0 || bx.y0 > b.y1))) continue;
+    boxes.push(bx);
+    l += `<text class="lab" x="${bx.x0.toFixed(1)}" y="${(y + fs * 0.36).toFixed(1)}" font-size="${fs.toFixed(2)}" stroke-width="${3.2 * u}"${p.id === st.sel ? ' font-weight="600"' : ''}>${esc(p.n)}</text>`;
+  }
+  gLab.innerHTML = l;
+}
+
+/* ---------- panneau ---------- */
+function chips() {
+  const ps = all();
+  $('#cchips').innerHTML = Object.entries(CATS).map(([c, n]) => `<button type="button" class="chip" data-cat="${c}" aria-pressed="${st.cats.has(c)}"><span class="sw" style="background:var(--c-${c})"></span>${n.split(' et ')[0]}<b>${ps.filter(p => p.c === c).length}</b></button>`).join('');
+  $('#dchips').innerHTML = Object.entries(DOMS).map(([d, n]) => `<button type="button" class="chip dc" data-dom="${d}" aria-pressed="${st.doms.has(d)}"><span class="sw" style="background:var(--d-${d})"></span>${n}<b>${ps.filter(p => p.d.includes(d)).length}</b></button>`).join('');
+}
+function item(p, n) {
+  const dist = p.id === 'acs' ? 'départ' : fmtKm(km(school, p));
+  return `<li><button type="button" class="it${n ? ' n' : ''}${p.id === st.sel ? ' on' : ''}" data-id="${esc(p.id)}"><span class="sw" style="background:${color(p)}">${n || ''}</span><span class="nm">${esc(p.n)}${p.v ? '<em>à vérifier</em>' : ''}${p.added ? '<em>ajouté</em>' : ''}</span><span class="mt">${esc(p.z || '')}${p.z ? ' · ' : ''}${dist}</span></button></li>`;
+}
+function list() {
+  const vis = all().filter(visible);
+  const n = vis.filter(p => p.c !== 'ecole').length;
+  $('#count').textContent = st.par ? `${st.par.ids.length} étapes` : `${n} lieu${n > 1 ? 'x' : ''} affiché${n > 1 ? 's' : ''}`;
+  let html = '';
+  if (st.par) {
+    html = `<h4>${esc(st.par.n)}</h4><p class="hint" style="margin:0 8px 8px">${esc(st.par.w)}</p><ol>` + st.par.ids.map((id, i) => { const p = byId(id); return p ? item(p, i + 1) : ''; }).join('') + '</ol>';
+  } else {
+    const sch = vis.find(p => p.c === 'ecole');
+    if (sch && !st.q) html += `<ul>${item(sch)}</ul>`;
+    for (const c of Object.keys(CATS)) {
+      const it = vis.filter(p => p.c === c && !p.added).sort((a, b) => a.n.localeCompare(b.n, 'fr'));
+      if (it.length) html += `<h4>${CATS[c]}<span>${it.length}</span></h4><ul>${it.map(p => item(p)).join('')}</ul>`;
+    }
+    const ad = vis.filter(p => p.added);
+    if (ad.length) html += `<h4>Ajoutés en séance<span>${ad.length}</span></h4><ul>${ad.map(p => item(p)).join('')}</ul>`;
+    if (!n) html += '<p class="hint" style="margin:12px 8px">Aucun lieu ne correspond à ces filtres.</p>';
+  }
+  $('#list').innerHTML = html;
+}
+function detail() {
+  const p = st.sel && byId(st.sel), el = $('#detail');
+  if (!p) { el.innerHTML = '<p class="hint">Touchez un point de la carte ou un nom de la liste pour ouvrir sa fiche. Glissez pour déplacer la carte ; pour zoomer, pincez, utilisez + et −, ou cliquez la carte puis la molette.</p>'; return; }
+  const where = /\d/.test(p.z || '') || !p.z ? 'Paris' : p.z;
+  const maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([p.n, p.a, where].filter(Boolean).join(', '));
+  const kind = p.c === 'ecole' ? 'École' : CATS[p.c];
+  const dist = p.id === 'acs' ? '' : ` · à ${fmtKm(km(school, p))} de l'école`;
+  const doms = p.d.map(d => `<span class="tag d" style="color:var(--d-${d})"><span style="color:var(--ink)">${DOMS[d]}</span></span>`).join('');
+  const tags = (p.t || []).map(t => `<span class="tag">${esc(t)}</span>`).join('');
+  const url = /^https:\/\//.test(p.u || '') ? `<a href="${esc(p.u)}" target="_blank" rel="noopener">Site du lieu</a>` : '';
+  el.innerHTML = `<p class="kick"><span class="sw" style="background:${color(p)}"></span>${esc(kind)}</p>
+    <h3>${esc(p.n)}</h3>
+    <p class="adr">${esc(p.a || 'Adresse non renseignée')}${p.z ? ' · ' + esc(p.z) : ''}${dist}</p>
+    ${p.w ? `<p>${esc(p.w)}</p>` : ''}
+    <div class="tags">${doms}${tags}</div>
+    ${p.v ? `<p class="warn">À vérifier : ${esc(p.v)}</p>` : ''}
+    <div class="links"><a href="${maps}" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>${url}${p.added ? '<button type="button" class="lnk" id="del">Retirer ce lieu</button>' : ''}</div>`;
+}
+function render() { chips(); list(); detail(); if (!raf) raf = requestAnimationFrame(draw); }
+
+function select(id, fly) {
+  st.sel = id; const p = byId(id);
+  if (p && fly) {
+    const [x, y] = proj(p.lon, p.lat), k = G.W / vb.w;
+    const inside = x > vb.x + vb.w * .08 && x < vb.x + vb.w * .92 && y > vb.y + vb.h * .08 && y < vb.y + vb.h * .92;
+    if (!inside || k < 2.2) { const w = Math.min(vb.w, G.W / 3.2), a = vb.h / vb.w; vb = {x: x - w / 2, y: y - w * a / 2, w, h: w * a}; setVB(); }
+  }
+  list(); detail();
+  if (!raf) raf = requestAnimationFrame(draw);
+  if (fly !== 'list') { const b = document.querySelector(`#list [data-id="${CSS.escape(id || '')}"]`); if (b && innerWidth > 860) b.scrollIntoView({block: 'nearest'}); }
+  if (innerWidth <= 860 && fly !== true) $('#detail').scrollIntoView({block: 'nearest', behavior: 'smooth'});
+}
+function setPar(id) {
+  st.par = D.parcours.find(p => p.id === id) || null;
+  $('#psel').value = st.par ? st.par.id : '';
+  st.sel = null;
+  if (st.par) { const xy = st.par.ids.map(byId).filter(Boolean).map(p => proj(p.lon, p.lat)); fitBox(Math.min(...xy.map(v => v[0])), Math.min(...xy.map(v => v[1])), Math.max(...xy.map(v => v[0])), Math.max(...xy.map(v => v[1])), 1.35, G.W / PARMIN); }
+  render();
+}
+function toast(t) { const el = $('#toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => el.style.display = 'none', 2200); }
+
+/* ---------- ajout ---------- */
+$('#fc').innerHTML = Object.entries(CATS).map(([c, n]) => `<option value="${c}">${n}</option>`).join('');
+function setAdding(on) {
+  st.adding = on; $('#addbtn').setAttribute('aria-pressed', on); $('#addbtn').textContent = on ? 'Annuler l’ajout' : 'Ajouter un lieu';
+  wrap.classList.toggle('adding', on); svg.classList.toggle('adding', on);
+  if (!on) { $('#addf').hidden = true; st.pending = null; }
+}
+function openForm(x, y) {
+  st.pending = unproj(x, y); const f = $('#addf'); f.hidden = false; f.reset(); wrap.classList.remove('adding'); $('#fn').focus();
+}
+$('#addf').addEventListener('submit', e => {
+  e.preventDefault(); const n = $('#fn').value.trim(); if (!n || !st.pending) return;
+  const c = $('#fc').value, p = {id: 'u' + Date.now().toString(36), n, c, d: [CAT_DOM[c]], a: $('#fa').value.trim(), z: '', lon: +st.pending[0].toFixed(5), lat: +st.pending[1].toFixed(5), w: $('#fw').value.trim(), added: true};
+  adds.push(p); save(); setAdding(false); st.cats.add(c); st.par = null; $('#psel').value = ''; select(p.id); render(); toast('Lieu ajouté');
+});
+$('#fcancel').addEventListener('click', () => setAdding(false));
+$('#addbtn').addEventListener('click', () => setAdding(!st.adding));
+
+/* ---------- interactions carte ---------- */
+const ptrs = new Map(); let drag = null, pinch = null;
+svg.addEventListener('pointerdown', e => {
+  ptrs.set(e.pointerId, {x: e.clientX, y: e.clientY});
+  if (ptrs.size === 1) drag = {x: e.clientX, y: e.clientY, vb: {...vb}, moved: false};
+  else if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = {d: Math.hypot(a.x - b.x, a.y - b.y), vb: {...vb}, c: toSvg((a.x + b.x) / 2, (a.y + b.y) / 2)}; drag = null; }
+});
+svg.addEventListener('pointermove', e => {
+  if (!ptrs.has(e.pointerId)) return;
+  ptrs.set(e.pointerId, {x: e.clientX, y: e.clientY});
+  if (pinch && ptrs.size === 2) { const [a, b] = [...ptrs.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); if (d > 0) { vb = {...pinch.vb}; zoomAt(pinch.d / d, pinch.c[0], pinch.c[1]); } return; }
+  if (drag) {
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.moved && Math.hypot(dx, dy) > 5) { drag.moved = true; svg.style.cursor = 'grabbing'; tip.style.display = 'none'; try { svg.setPointerCapture(e.pointerId); } catch (_) {} }
+    if (drag.moved) { const u = unitFor(drag.vb); vb = {...drag.vb, x: drag.vb.x - dx * u, y: drag.vb.y - dy * u}; setVB(); }
+  }
+});
+function up(e) {
+  const d = drag; ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null; svg.style.cursor = '';
+  if (d && !d.moved && e.type === 'pointerup' && !e.target.closest('.pt')) {
+    if (st.adding && $('#addf').hidden) { const [x, y] = toSvg(e.clientX, e.clientY); openForm(x, y); }
+    else if (!st.adding && st.sel) { st.sel = null; list(); detail(); if (!raf) raf = requestAnimationFrame(draw); }
+  }
+  if (!ptrs.size) drag = null;
+}
+svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
+let engaged = false;
+svg.addEventListener('pointerdown', () => { engaged = true; });
+wrap.addEventListener('pointerleave', () => { engaged = false; });
+svg.addEventListener('wheel', e => {
+  if (!(engaged || e.ctrlKey || e.metaKey)) { toast('Cliquez la carte, puis la molette zoome'); return; }
+  e.preventDefault(); const [cx, cy] = toSvg(e.clientX, e.clientY); zoomAt(Math.exp(Math.max(-60, Math.min(60, e.deltaY)) * 0.004), cx, cy);
+}, {passive: false});
+gPts.addEventListener('click', e => { const g = e.target.closest('.pt'); if (g && !st.adding) select(g.dataset.id, false); });
+gPts.addEventListener('pointerover', e => {
+  const g = e.target.closest('.pt'); if (!g || e.pointerType === 'touch' || drag?.moved) return;
+  const p = byId(g.dataset.id); if (!p) return;
+  const r = wrap.getBoundingClientRect(), c = g.querySelector('circle:not(.hit),rect').getBoundingClientRect();
+  tip.textContent = p.n; tip.style.left = (c.left + c.width / 2 - r.left) + 'px'; tip.style.top = (c.top - r.top) + 'px'; tip.style.display = 'block';
+});
+gPts.addEventListener('pointerout', e => { if (e.target.closest('.pt')) tip.style.display = 'none'; });
+const center = () => [vb.x + vb.w / 2, vb.y + vb.h / 2];
+$('#zin').addEventListener('click', () => zoomAt(1 / 1.6, ...center()));
+$('#zout').addEventListener('click', () => zoomAt(1.6, ...center()));
+$('#zfit').addEventListener('click', () => fitInit());
+for (const b of document.querySelectorAll('.seg [data-lens]')) b.addEventListener('click', () => {
+  st.lens = b.dataset.lens; for (const o of document.querySelectorAll('.seg [data-lens]')) o.setAttribute('aria-pressed', o === b); render();
+});
+
+/* ---------- panneau : événements ---------- */
+$('#q').addEventListener('input', e => { st.q = norm(e.target.value.trim()); if (st.par) { st.par = null; $('#psel').value = ''; } render(); });
+$('#cchips').addEventListener('click', e => {
+  const b = e.target.closest('[data-cat]'); if (!b) return; const c = b.dataset.cat;
+  if (st.cats.size === Object.keys(CATS).length) st.cats = new Set([c]); else if (st.cats.has(c)) { st.cats.delete(c); if (!st.cats.size) st.cats = new Set(Object.keys(CATS)); } else st.cats.add(c);
+  if (st.par) { st.par = null; $('#psel').value = ''; } render();
+});
+$('#dchips').addEventListener('click', e => { const b = e.target.closest('[data-dom]'); if (!b) return; const d = b.dataset.dom; st.doms.has(d) ? st.doms.delete(d) : st.doms.add(d); if (st.par) { st.par = null; $('#psel').value = ''; } render(); });
+$('#psel').innerHTML += D.parcours.map(p => `<option value="${p.id}">${esc(p.n)}</option>`).join('');
+$('#psel').addEventListener('change', e => setPar(e.target.value));
+$('#reset').addEventListener('click', () => { st.cats = new Set(Object.keys(CATS)); st.doms.clear(); st.q = ''; $('#q').value = ''; st.par = null; $('#psel').value = ''; st.sel = null; fitInit(); render(); });
+$('#list').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) select(b.dataset.id, 'list'); });
+$('#detail').addEventListener('click', e => {
+  if (e.target.id !== 'del') return;
+  if (e.target.dataset.sure !== '1') { e.target.dataset.sure = '1'; e.target.textContent = 'Confirmer le retrait'; return; }
+  adds = adds.filter(p => p.id !== st.sel); save(); st.sel = null; render(); toast('Lieu retiré');
+});
+$('#copy').addEventListener('click', async () => {
+  const vis = (st.par ? st.par.ids.map(byId).filter(Boolean) : all().filter(visible)).filter(p => p.c !== 'ecole');
+  const txt = vis.map((p, i) => `${st.par ? (i + 1) + '. ' : ''}${p.n} — ${p.a || ''}${p.z ? ' (' + p.z + ')' : ''}${p.w ? '\n' + p.w : ''}`).join('\n\n');
+  try { await navigator.clipboard.writeText(txt); toast(`${vis.length} lieux copiés`); }
+  catch (err) { $('#copyta').value = txt; $('#copybox').hidden = false; $('#copyta').select(); }
+});
+$('#copyclose').addEventListener('click', () => $('#copybox').hidden = true);
+for (const b of document.querySelectorAll('[data-par]')) b.addEventListener('click', () => { setPar(b.dataset.par); $('#app').scrollIntoView({behavior: 'smooth', block: 'start'}); });
+for (const b of document.querySelectorAll('[data-show]')) b.addEventListener('click', () => { st.par = null; $('#psel').value = ''; const p = byId(b.dataset.show); if (p) { st.cats.add(p.c); render(); select(p.id, true); $('#app').scrollIntoView({behavior: 'smooth', block: 'start'}); } });
+addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!$('#copybox').hidden) $('#copybox').hidden = true; else if (st.adding || !$('#addf').hidden) setAdding(false); else if (st.sel) { st.sel = null; render(); } });
+
+render();
+}
+</script>
+</body>
+</html>
