@@ -393,11 +393,13 @@ function draw() {
   // étiquettes : la sélection d'abord, puis les autres si la place le permet
   let l = ''; const boxes = [];
   const fs = 12 * u, showAll = k >= 2.4 || st.par;
+  const pxy = vis.map(p => proj(p.lon, p.lat).concat(p.id));
   const cand = vis.filter(p => showAll || p.id === st.sel || p.c === 'ecole').sort((a, b) => (b.id === st.sel) - (a.id === st.sel) || (b.c === 'ecole') - (a.c === 'ecole'));
   for (const p of cand) {
     const [x, y] = proj(p.lon, p.lat); const off = (st.par ? 12 : 9) * u;
-    const w = p.n.length * fs * 0.52, bx = {x0: x + off, y0: y - fs * 0.8, x1: x + off + w, y1: y + fs * 0.4};
+    const w = [...p.n].reduce((t, ch) => t + (/[A-ZÀ-Ý]/.test(ch) ? 0.7 : 0.52), 0) * fs, bx = {x0: x + off, y0: y - fs * 0.8, x1: x + off + w, y1: y + fs * 0.4};
     if (p.id !== st.sel && boxes.some(b => !(bx.x1 < b.x0 || bx.x0 > b.x1 || bx.y1 < b.y0 || bx.y0 > b.y1))) continue;
+    if (p.id !== st.sel && pxy.some(([qx, qy, id]) => id !== p.id && qx > bx.x0 - 6 * u && qx < bx.x1 + 10 * u && qy > bx.y0 - 4 * u && qy < bx.y1 + 4 * u)) continue;
     boxes.push(bx);
     l += `<text class="lab" x="${bx.x0.toFixed(1)}" y="${(y + fs * 0.36).toFixed(1)}" font-size="${fs.toFixed(2)}" stroke-width="${3.2 * u}"${p.id === st.sel ? ' font-weight="600"' : ''}>${esc(p.n)}</text>`;
   }
