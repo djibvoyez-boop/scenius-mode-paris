@@ -5,6 +5,7 @@
    "n": "Atelier Chardon Savard",
    "c": "ecole",
    "d": [
+    "ins",
     "ped"
    ],
    "a": "15 rue Gambey",
@@ -69,8 +70,7 @@
    "n": "Le Sentier",
    "c": "mat",
    "d": [
-    "phy",
-    "ins"
+    "phy"
    ],
    "a": "rue du Sentier et alentours",
    "z": "2e",
@@ -190,7 +190,7 @@
    "c": "mat",
    "d": [
     "phy",
-    "per"
+    "ped"
    ],
    "a": "rue des Rosiers, Saint-Ouen",
    "z": "Saint-Ouen",
@@ -316,8 +316,8 @@
    "n": "Viaduc des Arts",
    "c": "fab",
    "d": [
-    "phy",
-    "per"
+    "per",
+    "phy"
    ],
    "a": "avenue Daumesnil, sous les arches",
    "z": "12e",
@@ -333,9 +333,9 @@
    "n": "le19M",
    "c": "fab",
    "d": [
-    "phy",
     "ped",
-    "per"
+    "per",
+    "ins"
    ],
    "a": "2 place Skanderbeg",
    "z": "19e",
@@ -369,8 +369,7 @@
    "n": "MAD, musée et bibliothèque des Arts décoratifs",
    "c": "app",
    "d": [
-    "ped",
-    "per"
+    "ped"
    ],
    "a": "107 rue de Rivoli",
    "z": "1er",
@@ -384,8 +383,7 @@
    "n": "Palais Galliera",
    "c": "app",
    "d": [
-    "ped",
-    "per"
+    "ped"
    ],
    "a": "10 av. Pierre-Ier-de-Serbie",
    "z": "16e",
@@ -399,8 +397,7 @@
    "n": "Musée Yves Saint Laurent Paris",
    "c": "app",
    "d": [
-    "ped",
-    "per"
+    "ped"
    ],
    "a": "5 av. Marceau",
    "z": "16e",
@@ -414,8 +411,7 @@
    "n": "Fondation Azzedine Alaïa",
    "c": "app",
    "d": [
-    "ped",
-    "per"
+    "ped"
    ],
    "a": "18 rue de la Verrerie",
    "z": "4e",
@@ -428,8 +424,7 @@
    "n": "Musée du quai Branly",
    "c": "app",
    "d": [
-    "ped",
-    "per"
+    "ped"
    ],
    "a": "37 quai Branly",
    "z": "7e",
@@ -471,8 +466,7 @@
    "n": "Cinémathèque française",
    "c": "app",
    "d": [
-    "ped",
-    "per"
+    "ped"
    ],
    "a": "51 rue de Bercy",
    "z": "12e",
@@ -486,8 +480,8 @@
    "n": "Institut Français de la Mode",
    "c": "app",
    "d": [
-    "ped",
-    "ins"
+    "ins",
+    "ped"
    ],
    "a": "36 quai d'Austerlitz (Cité de la mode et du design)",
    "z": "13e",
@@ -501,8 +495,8 @@
    "n": "École Duperré",
    "c": "app",
    "d": [
-    "ped",
-    "per"
+    "ins",
+    "ped"
    ],
    "a": "11 rue Dupetit-Thouars",
    "z": "3e",
@@ -515,6 +509,7 @@
    "n": "Arts Déco (EnsAD)",
    "c": "app",
    "d": [
+    "ins",
     "ped"
    ],
    "a": "31 rue d'Ulm",
@@ -529,8 +524,8 @@
    "n": "Beaux-Arts de Paris",
    "c": "app",
    "d": [
-    "ped",
-    "per"
+    "ins",
+    "ped"
    ],
    "a": "14 rue Bonaparte",
    "z": "6e",
@@ -545,7 +540,7 @@
    "c": "app",
    "d": [
     "ped",
-    "ins"
+    "per"
    ],
    "a": "60 rue de la Mare",
    "z": "20e",
@@ -573,8 +568,8 @@
    "n": "Palais de Tokyo",
    "c": "sce",
    "d": [
-    "per",
-    "ins"
+    "ins",
+    "phy"
    ],
    "a": "13 av. du Président-Wilson",
    "z": "16e",
@@ -588,8 +583,8 @@
    "n": "Lafayette Anticipations",
    "c": "sce",
    "d": [
-    "per",
-    "ped"
+    "ped",
+    "ins"
    ],
    "a": "9 rue du Plâtre",
    "z": "4e",
@@ -604,7 +599,7 @@
    "c": "sce",
    "d": [
     "per",
-    "ins"
+    "phy"
    ],
    "a": "5 rue Curial",
    "z": "19e",
@@ -618,7 +613,7 @@
    "n": "Bourse de Commerce, Pinault Collection",
    "c": "sce",
    "d": [
-    "per"
+    "ped"
    ],
    "a": "2 rue de Viarmes",
    "z": "1er",
@@ -632,7 +627,7 @@
    "n": "Fondation Cartier",
    "c": "sce",
    "d": [
-    "per"
+    "ped"
    ],
    "a": "2 place du Palais-Royal",
    "z": "1er",
@@ -646,7 +641,7 @@
    "n": "Fondation Louis Vuitton",
    "c": "sce",
    "d": [
-    "per"
+    "ped"
    ],
    "a": "8 av. du Mahatma-Gandhi",
    "z": "16e",
@@ -660,7 +655,8 @@
    "n": "Gaîté Lyrique",
    "c": "sce",
    "d": [
-    "per"
+    "per",
+    "phy"
    ],
    "a": "3 bis rue Papin",
    "z": "3e",
@@ -673,6 +669,7 @@
    "n": "Ground Control",
    "c": "sce",
    "d": [
+    "phy",
     "per"
    ],
    "a": "81 rue du Charolais",
@@ -686,8 +683,8 @@
    "n": "La REcyclerie",
    "c": "sce",
    "d": [
-    "per",
-    "phy"
+    "phy",
+    "per"
    ],
    "a": "83 bd Ornano",
    "z": "18e",
@@ -700,6 +697,7 @@
    "n": "La Station, Gare des Mines",
    "c": "sce",
    "d": [
+    "phy",
     "per"
    ],
    "a": "29 av. de la Porte-d'Aubervilliers",
@@ -724,20 +722,21 @@
   },
   {
    "id": "adp",
-   "n": "Ateliers de Paris",
+   "n": "Ateliers de Paris (BDMMA)",
    "c": "acc",
    "d": [
     "ins",
     "phy"
    ],
-   "a": "30 rue du Faubourg-Saint-Antoine (et 28 rue Faidherbe, 11e)",
+   "a": "Galerie : 30 rue du Faubourg-Saint-Antoine (bureaux : 28 rue Faidherbe, 11e)",
    "z": "12e",
    "lat": 48.8527,
    "lon": 2.3727,
    "t": [
     "appel annuel"
    ],
-   "w": "Incubateur de la Ville pour les métiers d'art, la mode et le design : appel à candidatures chaque année, Grands Prix de la Création, portes ouvertes."
+   "w": "Incubateur du Bureau du Design, de la Mode et des Métiers d'Art de la Ville : appel à candidatures chaque année, expositions à la Galerie des Ateliers de Paris, portes ouvertes pendant les Journées européennes des métiers d'art.",
+   "u": "https://www.bdmma.paris"
   },
   {
    "id": "caserne",
@@ -754,7 +753,7 @@
    "t": [
     "accélérateur"
    ],
-   "w": "Accélérateur de mode écoresponsable ouvert en 2021 dans une ancienne caserne : bureaux et ateliers pour marques, showroom Nona Source, concept store L'Exception."
+   "w": "Accélérateur de mode écoresponsable ouvert en 2021 dans une ancienne caserne : bureaux et ateliers pour marques, showroom Nona Source."
   },
   {
    "id": "poush",
@@ -797,8 +796,8 @@
    "n": "Maison des Autres Modes",
    "c": "acc",
    "d": [
-    "ins",
     "per",
+    "ins",
     "phy"
    ],
    "a": "44 rue Saint-Sabin",
@@ -846,7 +845,8 @@
    "n": "Who's Next",
    "c": "ven",
    "d": [
-    "ins"
+    "ins",
+    "phy"
    ],
    "a": "Paris Expo, Porte de Versailles",
    "z": "15e",
@@ -863,7 +863,8 @@
    "n": "Première Classe",
    "c": "ven",
    "d": [
-    "ins"
+    "ins",
+    "phy"
    ],
    "a": "Jardin des Tuileries",
    "z": "1er",
@@ -880,7 +881,7 @@
    "n": "The Broken Arm",
    "c": "ven",
    "d": [
-    "ins",
+    "phy",
     "per"
    ],
    "a": "12 rue Perrée",
@@ -895,7 +896,7 @@
    "n": "Merci",
    "c": "ven",
    "d": [
-    "ins"
+    "phy"
    ],
    "a": "111 bd Beaumarchais",
    "z": "3e",
@@ -909,7 +910,7 @@
    "n": "Dover Street Market Paris",
    "c": "ven",
    "d": [
-    "ins",
+    "phy",
     "per"
    ],
    "a": "35-37 rue des Francs-Bourgeois",
@@ -923,7 +924,7 @@
    "n": "Centre Commercial",
    "c": "ven",
    "d": [
-    "ins"
+    "phy"
    ],
    "a": "2 rue de Marseille",
    "z": "10e",
@@ -937,8 +938,8 @@
    "n": "Kiliwatch",
    "c": "ven",
    "d": [
-    "ins",
-    "per"
+    "phy",
+    "ped"
    ],
    "a": "64 rue Tiquetonne",
    "z": "2e",
@@ -955,8 +956,8 @@
    "n": "Thanx God I'm a V.I.P.",
    "c": "ven",
    "d": [
-    "ins",
-    "per"
+    "phy",
+    "ped"
    ],
    "a": "12 rue de Lancry",
    "z": "10e",
@@ -973,6 +974,7 @@
    "n": "Le Bon Marché",
    "c": "ven",
    "d": [
+    "phy",
     "ins"
    ],
    "a": "24 rue de Sèvres",
@@ -986,6 +988,7 @@
    "n": "Galeries Lafayette Haussmann",
    "c": "ven",
    "d": [
+    "phy",
     "ins"
    ],
    "a": "40 bd Haussmann",
@@ -999,6 +1002,7 @@
    "n": "Printemps Haussmann",
    "c": "ven",
    "d": [
+    "phy",
     "ins"
    ],
    "a": "64 bd Haussmann",
@@ -1006,6 +1010,307 @@
    "lat": 48.8741,
    "lon": 2.3281,
    "w": "Grand magasin voisin : comparer d'une enseigne à l'autre les sélections de créateurs."
+  },
+  {
+   "id": "cifa",
+   "n": "CIFA, grossistes",
+   "c": "mat",
+   "d": [
+    "phy"
+   ],
+   "a": "8 rue de la Haie-Coq",
+   "z": "Aubervilliers",
+   "lat": 48.91169,
+   "lon": 2.373086,
+   "t": [
+    "gros"
+   ],
+   "w": "Centre de commerce de gros de mode créé en 2006 : près de 280 grossistes annoncés. Entrée libre, mais on y achète en gros, jamais au détail."
+  },
+  {
+   "id": "fashioncenter",
+   "n": "Fashion Center",
+   "c": "mat",
+   "d": [
+    "phy"
+   ],
+   "a": "70 avenue Victor-Hugo",
+   "z": "Aubervilliers",
+   "lat": 48.905323,
+   "lon": 2.374524,
+   "t": [
+    "gros",
+    "pros"
+   ],
+   "v": "conditions d'accès : le centre se dit réservé aux professionnels.",
+   "w": "Ouvert en 2015 : 55 000 m² et environ 300 grossistes de prêt-à-porter, chaussures et maroquinerie, à 150 m du périphérique."
+  },
+  {
+   "id": "venelle",
+   "n": "La Venelle, village du réemploi",
+   "c": "mat",
+   "d": [
+    "phy",
+    "per"
+   ],
+   "a": "198 rue de Paris",
+   "z": "Montreuil",
+   "lat": 48.855592,
+   "lon": 2.421927,
+   "t": [
+    "réemploi",
+    "seconde main"
+   ],
+   "w": "Village du réemploi solidaire ouvert en septembre 2025 : Emmaüs Défi, La Collecterie, Atelier R-are et d'autres structures, avec un atelier partagé. Du textile de seconde main à retravailler."
+  },
+  {
+   "id": "freepstar",
+   "n": "Free'P'Star",
+   "c": "mat",
+   "d": [
+    "phy"
+   ],
+   "a": "61 rue de la Verrerie",
+   "z": "4e",
+   "lat": 48.858026,
+   "lon": 2.352687,
+   "t": [
+    "fripe",
+    "petits prix"
+   ],
+   "w": "Friperie à petits prix, avec d'autres boutiques rue de la Verrerie, rue du Temple et rue Saint-Denis : des pièces à défaire, découper, retravailler."
+  },
+  {
+   "id": "revel",
+   "n": "Maison Revel",
+   "c": "fab",
+   "d": [
+    "per",
+    "phy",
+    "ped"
+   ],
+   "a": "56 avenue Jean-Jaurès",
+   "z": "Pantin",
+   "lat": 48.902672,
+   "lon": 2.391297,
+   "t": [
+    "métiers d'art",
+    "pépinière"
+   ],
+   "w": "Maison des métiers d'art : plus de quarante ateliers d'artisans, gérée depuis septembre 2025 par l'association Révélateur, avec une pépinière pour jeunes artisans."
+  },
+  {
+   "id": "collectivo",
+   "n": "Collectivo",
+   "c": "fab",
+   "d": [
+    "phy",
+    "per"
+   ],
+   "a": "140 rue des Rosiers, marché Dauphine",
+   "z": "Saint-Ouen",
+   "lat": 48.902108,
+   "lon": 2.342428,
+   "t": [
+    "upcycling"
+   ],
+   "w": "Laboratoire d'upcycling ouvert en septembre 2026 au marché Dauphine, au cœur des Puces : transformer le vêtement ancien au lieu de seulement le revendre."
+  },
+  {
+   "id": "compagnons",
+   "n": "Compagnons du Devoir, matériaux souples",
+   "c": "app",
+   "d": [
+    "ped",
+    "ins"
+   ],
+   "a": "22 rue des Grilles",
+   "z": "Pantin",
+   "lat": 48.890432,
+   "lon": 2.406976,
+   "t": [
+    "cuir",
+    "apprentissage"
+   ],
+   "w": "Pôle d'excellence des matériaux souples : maroquinerie, cordonnerie, sellerie, en apprentissage. Des savoir-faire du cuir à aller rencontrer pour un accessoire."
+  },
+  {
+   "id": "esmod",
+   "n": "ESMOD Paris",
+   "c": "app",
+   "d": [
+    "ins",
+    "ped"
+   ],
+   "a": "12 rue Catherine-de-La-Rochefoucauld",
+   "z": "9e",
+   "lat": 48.877778,
+   "lon": 2.334384,
+   "u": "https://www.esmod.com",
+   "w": "École de mode fondée en 1841. Son campus de Pantin, 30 avenue Jean-Lolive, accueille les formations business (ISEM)."
+  },
+  {
+   "id": "inha",
+   "n": "Bibliothèque de l'INHA, salle Labrouste",
+   "c": "app",
+   "d": [
+    "ped"
+   ],
+   "a": "58 rue de Richelieu",
+   "z": "2e",
+   "lat": 48.867854,
+   "lon": 2.338088,
+   "u": "https://www.inha.fr",
+   "t": [
+    "gratuit sur inscription"
+   ],
+   "w": "Bibliothèque d'histoire de l'art, gratuite sur inscription. Une partie de son fonds vient de la bibliothèque réunie par le couturier Jacques Doucet."
+  },
+  {
+   "id": "kahn",
+   "n": "Musée départemental Albert-Kahn",
+   "c": "app",
+   "d": [
+    "ped"
+   ],
+   "a": "2 rue du Port",
+   "z": "Boulogne-Billancourt",
+   "lat": 48.841217,
+   "lon": 2.228629,
+   "u": "https://albert-kahn.hauts-de-seine.fr",
+   "t": [
+    "archives",
+    "jardins"
+   ],
+   "w": "Les Archives de la Planète : 72 000 autochromes et des films tournés de 1909 à 1931 dans une soixantaine de pays, et 4 hectares de jardins. Des vêtements portés, des couleurs et des gestes du début du XXe siècle."
+  },
+  {
+   "id": "citefertile",
+   "n": "La Cité Fertile",
+   "c": "sce",
+   "d": [
+    "phy",
+    "per"
+   ],
+   "a": "14 avenue Édouard-Vaillant",
+   "z": "Pantin",
+   "lat": 48.899309,
+   "lon": 2.397498,
+   "t": [
+    "tiers-lieu",
+    "marchés"
+   ],
+   "v": "lieu temporaire, annoncé ouvert jusqu'à fin 2027.",
+   "w": "Tiers-lieu en plein air : marchés de créateurs, friperies, ateliers et soirées. On y vend, on y croise d'autres créateurs."
+  },
+  {
+   "id": "sample",
+   "n": "Le Sample",
+   "c": "sce",
+   "d": [
+    "per",
+    "phy"
+   ],
+   "a": "18 avenue de la République",
+   "z": "Bagnolet",
+   "lat": 48.862755,
+   "lon": 2.415302,
+   "t": [
+    "tiers-lieu",
+    "résidents"
+   ],
+   "w": "Tiers-lieu ouvert en 2021 dans les anciens ateliers Publison : plus de 70 résidents du champ culturel et créatif, un jardin de 2 000 m², des marchés de créateurs et des friperies."
+  },
+  {
+   "id": "sixb",
+   "n": "Le 6b",
+   "c": "sce",
+   "d": [
+    "per",
+    "phy"
+   ],
+   "a": "6-10 quai de Seine",
+   "z": "Saint-Denis",
+   "lat": 48.938211,
+   "lon": 2.342608,
+   "t": [
+    "ateliers",
+    "artistes"
+   ],
+   "w": "Lieu de création ouvert en 2010 au bord de la Seine : plus de 200 artistes et artisans y ont leur atelier ; expositions et événements ouverts au public."
+  },
+  {
+   "id": "labos",
+   "n": "Les Laboratoires d'Aubervilliers",
+   "c": "sce",
+   "d": [
+    "ins",
+    "phy"
+   ],
+   "a": "41 rue Lécuyer",
+   "z": "Aubervilliers",
+   "lat": 48.906696,
+   "lon": 2.393135,
+   "u": "https://leslaboratoires.org",
+   "t": [
+    "résidences",
+    "prêt de salle"
+   ],
+   "w": "Centre d'art installé en 1993 dans une ancienne usine : recherche, résidences, performances. Prête ses deux salles à des artistes, sur candidature envoyée à tout moment."
+  },
+  {
+   "id": "campus",
+   "n": "Campus Mode, Métiers d'Art & Design",
+   "c": "acc",
+   "d": [
+    "ins",
+    "ped"
+   ],
+   "a": "Manufacture des Gobelins, 42 avenue des Gobelins",
+   "z": "13e",
+   "lat": 48.835095,
+   "lon": 2.352724,
+   "t": [
+    "pré-incubateur"
+   ],
+   "v": "le Campus est un réseau : le point marque la Manufacture des Gobelins.",
+   "w": "Réseau de près de 50 établissements porté par les Arts Déco. Son Tremplin Mode & Textile, pré-incubateur de cinq écoles, a montré sa première promotion à la Paris Design Week en septembre 2026."
+  },
+  {
+   "id": "fabparis",
+   "n": "Maison du label Fabriqué à Paris",
+   "c": "ven",
+   "d": [
+    "ins",
+    "phy"
+   ],
+   "a": "218 rue Saint-Jacques",
+   "z": "5e",
+   "lat": 48.845059,
+   "lon": 2.342327,
+   "u": "https://www.paris.fr/pages/3-bonnes-raisons-de-visiter-la-maison-du-label-fabrique-a-paris-33966",
+   "t": [
+    "label"
+   ],
+   "w": "Boutique de la Ville ouverte en janvier 2026 pour les produits labellisés « Fabriqué à Paris ». Le label, gratuit, est décerné pour un an : y repérer des fabricants, y viser une vitrine."
+  },
+  {
+   "id": "beffroi",
+   "n": "Salon de Montrouge, au Beffroi",
+   "c": "ven",
+   "d": [
+    "ins",
+    "per"
+   ],
+   "a": "2 place Émile-Cresp",
+   "z": "Montrouge",
+   "lat": 48.81911,
+   "lon": 2.319604,
+   "t": [
+    "février",
+    "gratuit"
+   ],
+   "w": "Chaque février depuis 1955 : une quarantaine d'artistes émergents choisis par un comité curatorial, exposés sur 1 500 m², entrée libre."
   }
  ],
  "hors": [
@@ -1040,32 +1345,10 @@
    "u": "https://www.lvmhprize.com"
   },
   {
-   "n": "Institut pour les Savoir-Faire Français",
-   "p": "ex-INMA",
-   "w": "Centre de ressources sur les métiers d'art et répertoire des formations."
-  },
-  {
-   "n": "Refashion",
-   "p": "Éco-organisme textile",
-   "w": "Soutient des projets de réparation et de réemploi, dont le Festival des réparations.",
-   "u": "https://refashion.fr"
-  },
-  {
    "n": "Fashion Revolution",
    "p": "Semaine d'avril",
    "w": "Semaine d'action #WhoMadeMyClothes ; en 2026, des soirées ont eu lieu à la Maison des Autres Modes.",
    "u": "https://www.fashionrevolution.org"
-  },
-  {
-   "n": "Fabriqué à Paris",
-   "p": "Label de la Ville",
-   "w": "Label des produits fabriqués à Paris : parcourir ses lauréats, c'est repérer des fabricants."
-  },
-  {
-   "n": "Grossistes d'Aubervilliers",
-   "p": "Zone de commerce de gros",
-   "w": "Textile en gros, accès souvent réservé aux professionnels.",
-   "v": "conditions d'accès."
   }
  ],
  "cal": [
@@ -1092,6 +1375,12 @@
    "n": "Fashion Weeks homme et haute couture, showroom Sphere",
    "p": "Palais de Tokyo (dates sur fhcm.paris)",
    "id": "tokyo"
+  },
+  {
+   "q": "févr. 2027",
+   "n": "Salon de Montrouge",
+   "p": "Le Beffroi, Montrouge, entrée libre",
+   "id": "beffroi"
   },
   {
    "q": "février",
@@ -1187,6 +1476,88 @@
     "m19",
     "station",
     "poush"
+   ]
+  }
+ ],
+ "liens": [
+  {
+   "g": "Créer et déclarer son activité",
+   "items": [
+    {
+     "n": "Guichet unique des formalités d'entreprises",
+     "u": "https://formalites.entreprises.gouv.fr",
+     "w": "Le site officiel pour déclarer, modifier ou cesser une activité, micro-entreprise comprise."
+    },
+    {
+     "n": "Autoentrepreneur.urssaf.fr",
+     "u": "https://www.autoentrepreneur.urssaf.fr",
+     "w": "Déclarer son chiffre d'affaires et payer ses cotisations en micro-entreprise."
+    },
+    {
+     "n": "Mon-entreprise, Urssaf",
+     "u": "https://mon-entreprise.urssaf.fr",
+     "w": "Simulateurs officiels : comparer les statuts, estimer cotisations et revenu."
+    },
+    {
+     "n": "Bpifrance Création",
+     "u": "https://bpifrance-creation.fr",
+     "w": "Guides gratuits pour créer, financer et faire grandir une entreprise."
+    }
+   ]
+  },
+  {
+   "g": "Protéger ses créations",
+   "items": [
+    {
+     "n": "INPI, déposer un dessin et modèle",
+     "u": "https://www.inpi.fr/realiser-demarches/propriete-intellectuelle/deposer-un-dessin-et-modele",
+     "w": "Protéger l'apparence d'un vêtement ou d'un accessoire : 5 ans, renouvelable jusqu'à 25. Après avoir montré sa création, on a 12 mois pour la déposer."
+    }
+   ]
+  },
+  {
+   "g": "Être accompagné et financé",
+   "items": [
+    {
+     "n": "Bureau du Design, de la Mode et des Métiers d'Art",
+     "u": "https://www.bdmma.paris",
+     "w": "Les dispositifs de la Ville de Paris : incubateur des Ateliers de Paris, prix, expositions."
+    },
+    {
+     "n": "DEFI, la mode de France",
+     "u": "https://www.defimode.org",
+     "w": "Comité de la filière habillement : aides aux jeunes entreprises de création pour les salons, les showrooms et les défilés."
+    }
+   ]
+  },
+  {
+   "g": "La filière et ses ressources",
+   "items": [
+    {
+     "n": "FHCM",
+     "u": "https://www.fhcm.paris",
+     "w": "Fédération de la Haute Couture et de la Mode : calendriers officiels des Fashion Weeks."
+    },
+    {
+     "n": "Paris Good Fashion",
+     "u": "https://parisgoodfashion.fr",
+     "w": "Association créée en 2019 pour une mode plus durable : études, consultations, ressources."
+    },
+    {
+     "n": "Refashion",
+     "u": "https://refashion.fr",
+     "w": "Éco-organisme textile : soutient la réparation et le réemploi, dont le Festival des réparations."
+    },
+    {
+     "n": "Institut pour les Savoir-Faire Français",
+     "u": "https://www.institut-savoirfaire.fr",
+     "w": "L'ex-INMA : annuaire officiel des métiers d'art, Journées des métiers d'art, répertoire des formations."
+    },
+    {
+     "n": "Ateliers d'Art de France",
+     "u": "https://ateliersdart.com",
+     "w": "Syndicat professionnel des métiers d'art."
+    }
    ]
   }
  ]

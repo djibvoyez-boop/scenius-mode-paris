@@ -142,6 +142,13 @@ for h in data['hors']:
     warn = f' <em style="font-style:normal;font-size:12px;color:var(--c-fab)">à vérifier : {e(h["v"])}</em>' if h.get('v') else ''
     hors.append(f'<li><b>{e(h["n"])}</b><span>{e(h["p"])}</span><p>{e(h["w"])}{link}{warn}</p></li>')
 
+from urllib.parse import urlparse
+liens = []
+for g in data.get('liens', []):
+    items = ''.join(f'<li><a href="{e(i["u"])}" target="_blank" rel="noopener">{e(i["n"])}</a>'
+                    f'<span class="host">{e(urlparse(i["u"]).hostname.removeprefix("www."))}</span><p>{e(i["w"])}</p></li>' for i in g['items'])
+    liens.append(f'<div class="lg"><h3>{e(g["g"])}</h3><ul>{items}</ul></div>')
+
 geo = {'lon0': LON0, 'lat0': LAT1, 'c': C, 's': S, 'W': round(W, 1), 'H': round(H, 1), 'R': 1000, 'init': init}
 n_places = sum(1 for p in data['places'] if p['c'] != 'ecole')
 js_data = json.dumps({'places': data['places'], 'parcours': data['parcours']}, ensure_ascii=False, separators=(',', ':'))
@@ -153,7 +160,8 @@ out = (tpl.replace('__GEO__', json.dumps(geo))
           .replace('__N__', str(n_places))
           .replace('__PARCOURS__', ''.join(cards))
           .replace('__CAL__', ''.join(cal))
-          .replace('__HORS__', ''.join(hors)))
+          .replace('__HORS__', ''.join(hors))
+          .replace('__LIENS__', ''.join(liens)))
 assert '__' not in out.replace('__proto__', ''), [l for l in out.split('\n') if '__' in l][:3]
 pass
 open(os.path.join(BASE, '..', 'index.html'), 'w', encoding='utf-8').write(out)

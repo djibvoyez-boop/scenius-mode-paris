@@ -4,16 +4,16 @@ Carte interactive des lieux qui rendent une pratique de mode possible à Paris :
 
 **Voir la carte :** https://djibvoyez-boop.github.io/scenius-mode-paris/
 
-- 63 lieux, avec pour chacun ce qu'il apporte, ses domaines et sa distance à l'Atelier Chardon Savard
-- deux lectures : par catégorie ou par domaine (personnel, pédagogique, physique, institutionnel)
-- cinq dérives à pied, un calendrier, une liste des ressources hors carte
-- un bouton « Ajouter un lieu » pour compléter la carte en séance (les ajouts restent dans le navigateur)
+- 80 lieux à Paris et dans les communes limitrophes (Aubervilliers, Pantin, Saint-Ouen, Saint-Denis, Montreuil, Bagnolet, Boulogne-Billancourt, Montrouge), avec pour chacun ce qu'il apporte, ses domaines et sa distance à l'Atelier Chardon Savard
+- deux lectures : par catégorie ou par domaine, les quatre repères du cours (personnel, pédagogique, physique, institutionnel)
+- cinq dérives à pied, un calendrier, une liste « Hors carte » et des « Sites importants » (formalités, propriété des créations, accompagnement, filière)
+- un bouton « Ajouter un lieu » : recherche d'adresse (Géoplateforme de l'IGN) ou point placé à la main, domaines, liens ; les ajouts restent dans le navigateur
 
 Relevé de décembre 2026. Les positions sont indicatives : l'adresse fait foi. Les lieux marqués « à vérifier » n'ont pas pu être confirmés.
 
 ## Mettre à jour
 
-Les données sont dans `src/places.json`. Après modification :
+Les données sont dans `src/places.json` (lieux, dérives, calendrier, hors carte, sites importants dans `liens`). Après modification :
 
 ```
 cd src
