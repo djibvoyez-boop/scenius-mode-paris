@@ -1,6 +1,6 @@
 # Le scenius mode de Paris
 
-Carte interactive des lieux qui rendent une pratique de mode possible à Paris : tissus et merceries, fablabs et ateliers, écoles, bibliothèques et musées, scènes et tiers-lieux, incubateurs, salons et concept stores.
+Carte interactive des lieux qui rendent une pratique de mode possible à Paris : tissus et merceries, fablabs et ateliers, écoles, bibliothèques et musées, scènes et tiers-lieux, incubateurs, salons et concept stores. Le plan couvre Paris et ses 29 communes limitrophes.
 
 **Voir la carte :** https://djibvoyez-boop.github.io/scenius-mode-paris/
 
@@ -24,4 +24,4 @@ Le script régénère `index.html` à la racine.
 
 ## Fond de plan
 
-Contours des arrondissements : Code for America, [click_that_hood](https://github.com/codeforamerica/click_that_hood). Contour de Paris : [france-geojson](https://github.com/gregoiredavid/france-geojson). Seine et canal tracés à la main.
+Contours des arrondissements : Code for America, [click_that_hood](https://github.com/codeforamerica/click_that_hood). Contours de Paris et des 29 communes limitrophes (`src/geo/communes-limitrophes.geojson`) : [france-geojson](https://github.com/gregoiredavid/france-geojson). Seine tracée à la main dans Paris et le long des limites des communes riveraines au-delà ; canal tracé à la main.

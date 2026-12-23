@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scenius mode · Paris</title>
-<meta name="claude:search" content="Carte interactive des lieux qui composent l'écosystème de la mode et de la création à Paris : fournisseurs de tissus et merceries, fablabs, ateliers, écoles, musées, incubateurs, salons et concept stores. On filtre par catégorie ou par domaine, on cherche, on suit des dérives à pied et on ajoute ses propres lieux. Plan au trait sur fond quadrillé, comme un papier à patron, avec une liste et des fiches.">
+<meta name="claude:search" content="Carte interactive des lieux qui composent l'écosystème de la mode et de la création à Paris : fournisseurs de tissus et merceries, fablabs, ateliers, écoles, musées, incubateurs, salons et concept stores. On filtre par catégorie ou par domaine, on cherche, on suit des dérives à pied et on ajoute ses propres lieux. Plan au trait sur fond blanc, de Paris et de ses 29 communes limitrophes, avec une liste et des fiches.">
 <meta name="description" content="Carte interactive des lieux qui font le scenius mode de Paris : tissus et merceries, fablabs, ateliers, écoles, musées, incubateurs, salons et concept stores.">
 <meta property="og:title" content="Le scenius mode de Paris">
 <meta property="og:description" content="Carte interactive des lieux qui font le scenius mode de Paris : matière, fabrication, savoir, scènes, accompagnement, vente.">
@@ -14,13 +14,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: carnet d'atelier : précis, calme, professionnel
-   IDEA: un plan de patronage : la ville tracée sur papier quadrillé, les lieux comme repères de montage
+   IDEA: un plan de patronage : la ville et ses communes limitrophes tracées au trait, les lieux comme repères de montage
    PICTURE: la carte elle-même, grande, au trait fin, avec ses six encres
-   COLOUR/TYPE: blanc papier, encre noire, six encres de catégorie ; Bodoni Moda pour les titres, Instrument Sans pour le texte
+   COLOUR/TYPE: fond blanc uni, encre noire, six encres de catégorie ; Bodoni Moda pour les titres, Instrument Sans pour le texte
    LAYOUT: titre modeste ; carte et panneau côte à côte ; puis dérives, calendrier, hors carte, mode d'emploi */
-:root{color-scheme:light dark;
+:root{color-scheme:light;
 --paper:light-dark(#ffffff,#111316);--ink:light-dark(#16181b,#ecebe7);--mute:light-dark(#5b6068,#a3a8af);
---line:light-dark(#dfe2e6,#2a2f36);--land:light-dark(#fbfbfb,#161a1e);--arr:light-dark(#bfc5cd,#3d444e);
+--line:light-dark(#dfe2e6,#2a2f36);--land:light-dark(#ffffff,#161a1e);--arr:light-dark(#bfc5cd,#3d444e);--com:light-dark(#d9dde2,#2f353d);
 --grid:light-dark(#eef1f4,#191d22);--grid2:light-dark(#e1e6eb,#21262d);--water:light-dark(#c8dcec,#24425d);
 --soft:light-dark(#f3f4f6,#1b1f24);
 --c-mat:light-dark(#b9472a,#ee8160);--c-fab:light-dark(#946505,#e2b04a);--c-app:light-dark(#2a62a8,#79aced);
@@ -57,7 +57,7 @@ a{color:inherit;text-underline-offset:3px}
 .mapwrap{position:relative;overflow:hidden;background:var(--paper)}
 #map{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 #map.adding{cursor:crosshair}
-#map .arr path,#map .outl{vector-effect:non-scaling-stroke}
+#map .arr path,#map .outl,#map .com path{vector-effect:non-scaling-stroke}
 #map .al{fill:var(--mute);font-family:"Instrument Sans",sans-serif;font-weight:500;pointer-events:none}
 #map .bl{fill:var(--mute);font-style:italic;font-family:"Instrument Sans",sans-serif;pointer-events:none;opacity:.8}
 #map .pt{cursor:pointer}
@@ -92,7 +92,6 @@ a{color:inherit;text-underline-offset:3px}
         <pattern id="g1" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="var(--grid)" stroke-width=".6"/></pattern>
         <pattern id="g5" width="50" height="50" patternUnits="userSpaceOnUse"><rect width="50" height="50" fill="url(#g1)"/><path d="M50 0H0V50" fill="none" stroke="var(--grid2)" stroke-width=".9"/></pattern>
       </defs>
-      <rect x="-2000" y="-2000" width="6000" height="5000" fill="url(#g5)"/>
       __BASE__
       <g id="route"></g><g id="pts"></g><g id="selring"></g><g id="labs"></g>
     </svg>
@@ -199,10 +198,6 @@ a{color:inherit;text-underline-offset:3px}
 .dom h3{font-size:21px}
 .dom q{display:block;font-style:italic;margin:4px 0;color:var(--mute)}
 .dom p{margin:0;font-size:15px}
-.use{margin-top:24px;padding:18px;border-radius:14px;background:var(--soft);max-width:780px}
-.use h3{font-size:21px;margin-bottom:8px}
-.use ol{margin:0;padding-left:20px}
-.use li{margin:4px 0}
 footer{color:var(--mute);font-size:13px}
 footer p{margin:0 0 6px;max-width:90ch}
 @media (max-width:600px){.cal li{grid-template-columns:1fr auto;gap:2px 12px}.cal .q{grid-column:1/-1}}
@@ -234,19 +229,11 @@ footer p{margin:0 0 6px;max-width:90ch}
     <div class="dom" style="border-color:var(--d-phy)"><h3>Physique</h3><q>Quelles sont mes conditions concrètes&nbsp;?</q><p>Matière, machines, ateliers, façonniers, lieux de travail.</p></div>
     <div class="dom" style="border-color:var(--d-ins)"><h3>Institutionnel</h3><q>Dans quel système dois-je agir&nbsp;?</q><p>Incubateurs, salons, concept stores, fédérations, prix.</p></div>
   </div>
-  <div class="use">
-    <h3>En séance, à voix haute</h3>
-    <ol>
-      <li>Projeter la carte. Chacun nomme un lieu qu'il fréquente déjà ; on l'ajoute en direct avec «&nbsp;Ajouter un lieu&nbsp;».</li>
-      <li>Passer en couleur «&nbsp;Domaines&nbsp;» : quel domaine manque dans la carte de la classe&nbsp;?</li>
-      <li>Ouvrir une dérive et demander, étape par étape : qui connaît, qui y est allé, qu'est-ce qu'on y trouve&nbsp;?</li>
-    </ol>
-  </div>
 </section>
 
 <footer class="band">
   <p>Sources : vérifications en ligne de décembre 2026 (paris.fr, sites des lieux et des salons, presse mode). Une carte n'est jamais complète : les ajouts des étudiants font partie de l'exercice.</p>
-  <p>Fond de plan : contours des arrondissements (Code for America, click_that_hood) et de Paris (france-geojson) ; Seine et canal tracés à la main.</p>
+  <p>Fond de plan : contours des arrondissements (Code for America, click_that_hood), de Paris et des communes limitrophes (france-geojson) ; Seine et canal tracés à la main.</p>
 </footer>
 
 <div class="tip" id="toast" role="status" aria-live="polite" style="position:fixed;left:50%;bottom:24px;top:auto;transform:translateX(-50%)"></div>
@@ -303,14 +290,14 @@ const rect = () => svg.getBoundingClientRect();
 const unitFor = v => { const r = rect(); return r.width ? Math.max(v.w / r.width, v.h / r.height) : v.w / 800; };
 const unit = () => unitFor(vb);
 function setVB() { svg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`); if (!raf) raf = requestAnimationFrame(draw); }
-function fitBox(x0, y0, x1, y1, pad = 1.2, minW = G.W / 14) {
+function fitBox(x0, y0, x1, y1, pad = 1.2, minW = G.R / 14) {
   const r = rect(); const a = r.width ? r.height / r.width : 0.6;
   let w = Math.max((x1 - x0), (y1 - y0) / a) * pad; w = Math.max(w, minW);
   const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2; vb = {x: cx - w / 2, y: cy - w * a / 2, w, h: w * a}; setVB();
 }
 const fitInit = () => fitBox(G.init[0], G.init[1], G.init[0] + G.init[2], G.init[1] + G.init[3], 1);
 function zoomAt(f, cx, cy) {
-  const nw = Math.min(Math.max(vb.w * f, G.W / 16), G.W * 1.15); const k = nw / vb.w;
+  const nw = Math.min(Math.max(vb.w * f, G.R / 16), G.W * 1.15); const k = nw / vb.w;
   vb = {x: cx - (cx - vb.x) * k, y: cy - (cy - vb.y) * k, w: nw, h: vb.h * k}; setVB();
 }
 function toSvg(cx, cy) { const m = svg.getScreenCTM(); if (!m) return [vb.x + vb.w / 2, vb.y + vb.h / 2]; const p = new DOMPoint(cx, cy).matrixTransform(m.inverse()); return [p.x, p.y]; }
@@ -320,9 +307,13 @@ ro.observe(svg);
 /* ---------- dessin ---------- */
 function draw() {
   raf = 0;
-  const u = unit(), k = G.W / vb.w;
+  const u = unit(), k = G.R / vb.w;
   for (const t of svg.querySelectorAll('.al')) t.setAttribute('font-size', (11.5 * u).toFixed(2));
   for (const t of svg.querySelectorAll('.bl')) t.setAttribute('font-size', (12 * u).toFixed(2));
+  // Vue très large (téléphone, carte entière) : noms des communes puis des arrondissements masqués tant qu'on n'a pas zoomé
+  const ppk = G.R / u;
+  for (const t of svg.querySelectorAll('.cl')) t.style.display = ppk < 520 ? 'none' : '';
+  for (const t of svg.querySelectorAll('.al')) t.style.display = ppk < 380 ? 'none' : '';
   const vis = all().filter(visible);
   let route = '';
   if (st.par) {
@@ -416,9 +407,9 @@ function render() { chips(); list(); detail(); if (!raf) raf = requestAnimationF
 function select(id, fly) {
   st.sel = id; const p = byId(id);
   if (p && fly) {
-    const [x, y] = proj(p.lon, p.lat), k = G.W / vb.w;
+    const [x, y] = proj(p.lon, p.lat), k = G.R / vb.w;
     const inside = x > vb.x + vb.w * .08 && x < vb.x + vb.w * .92 && y > vb.y + vb.h * .08 && y < vb.y + vb.h * .92;
-    if (!inside || k < 2.2) { const w = Math.min(vb.w, G.W / 3.2), a = vb.h / vb.w; vb = {x: x - w / 2, y: y - w * a / 2, w, h: w * a}; setVB(); }
+    if (!inside || k < 2.2) { const w = Math.min(vb.w, G.R / 3.2), a = vb.h / vb.w; vb = {x: x - w / 2, y: y - w * a / 2, w, h: w * a}; setVB(); }
   }
   list(); detail();
   if (!raf) raf = requestAnimationFrame(draw);
@@ -429,7 +420,7 @@ function setPar(id) {
   st.par = D.parcours.find(p => p.id === id) || null;
   $('#psel').value = st.par ? st.par.id : '';
   st.sel = null;
-  if (st.par) { const xy = st.par.ids.map(byId).filter(Boolean).map(p => proj(p.lon, p.lat)); fitBox(Math.min(...xy.map(v => v[0])), Math.min(...xy.map(v => v[1])), Math.max(...xy.map(v => v[0])), Math.max(...xy.map(v => v[1])), 1.35, G.W / PARMIN); }
+  if (st.par) { const xy = st.par.ids.map(byId).filter(Boolean).map(p => proj(p.lon, p.lat)); fitBox(Math.min(...xy.map(v => v[0])), Math.min(...xy.map(v => v[1])), Math.max(...xy.map(v => v[0])), Math.max(...xy.map(v => v[1])), 1.35, G.R / PARMIN); }
   render();
 }
 function toast(t) { const el = $('#toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => el.style.display = 'none', 2200); }
