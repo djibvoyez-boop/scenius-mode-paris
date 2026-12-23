@@ -439,8 +439,6 @@ function list() {
 function detail() {
   const p = st.sel && byId(st.sel), el = $('#detail');
   if (!p) { el.innerHTML = '<p class="hint">Touchez un point de la carte ou un nom de la liste pour ouvrir sa fiche. Glissez pour déplacer la carte ; pour zoomer, pincez, utilisez + et −, ou cliquez la carte puis la molette.</p>'; return; }
-  const where = /\d/.test(p.z || '') || !p.z ? 'Paris' : p.z;
-  const maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([p.n, p.a, where].filter(Boolean).join(', '));
   const kind = p.c === 'ecole' ? 'École' : CATS[p.c];
   const dist = p.id === 'acs' ? '' : ` · à ${fmtKm(km(school, p))} de l'école`;
   const doms = p.d.map(d => `<span class="tag d" style="color:var(--d-${d})"><span style="color:var(--ink)">${DOMS[d]}</span></span>`).join('');
@@ -453,7 +451,7 @@ function detail() {
     ${p.w ? `<p>${esc(p.w)}</p>` : ''}
     <div class="tags">${doms}${tags}</div>
     ${p.v ? `<p class="warn">À vérifier : ${esc(p.v)}</p>` : ''}
-    <div class="links"><a href="${maps}" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>${url}${p.added ? '<button type="button" class="lnk" id="del">Retirer ce lieu</button>' : ''}</div>`;
+    ${url || p.added ? `<div class="links">${url}${p.added ? '<button type="button" class="lnk" id="del">Retirer ce lieu</button>' : ''}</div>` : ''}`;
 }
 function render() { chips(); list(); detail(); if (!raf) raf = requestAnimationFrame(draw); }
 
